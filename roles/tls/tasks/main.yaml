@@ -1,0 +1,15 @@
+- name: Create cert directory
+  file:
+    path: /etc/nginx/certs
+    state: directory
+    mode: 0700
+
+- name: Generate self-signed cert
+  command: >
+    openssl req -x509 -nodes -days 825
+    -newkey rsa:2048
+    -keyout /etc/nginx/certs/homelab.key
+    -out /etc/nginx/certs/homelab.crt
+    -subj "/CN={{ domain_name }}"
+  args:
+    creates: /etc/nginx/certs/homelab.crt

@@ -1,0 +1,20 @@
+- name: Configure dnsmasq listen addresses
+  copy:
+    dest: /etc/dnsmasq.d/listen.conf
+    content: |
+      bind-interfaces
+      listen-address=127.0.0.1,{{ server_ip }}
+
+- name: Configure homelab DNS records
+  copy:
+    dest: /etc/dnsmasq.d/homelab.conf
+    content: |
+      {% for record in dns_records %}
+      address=/{{ record.name }}/{{ record.ip }}
+      {% endfor %}
+
+- name: Enable and restart dnsmasq
+  service:
+    name: dnsmasq
+    enabled: true
+    state: restarted

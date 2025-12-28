@@ -1,0 +1,17 @@
+- name: Update system
+  dnf:
+    name: "*"
+    state: latest
+
+- name: Install base packages
+  dnf:
+    name:
+      - vim
+      - curl
+      - git
+      - firewalld
+      - dnsmasq
+      - podman
+      - nginx
+      - dnf-automatic
+    state: present

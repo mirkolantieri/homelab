@@ -1,0 +1,16 @@
+domain_name: <REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+server_ip: <REPLACE_WITH_YOUR_SERVER_IP>
+
+ssh_authorized_keys:
+  - "{{ lookup('file', lookup('env','HOME') + '/.ssh/<REPLACE_WITH_YOUR_KEY_NAME>.pub') }}"
+
+dns_records:
+  - name: <REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+    ip: "{{ server_ip }}"
+  - name: whoami.<REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+    ip: "{{ server_ip }}"
+
+nginx_sites:
+  - name: whoami
+    server_name: whoami.<REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+    upstream: 127.0.0.1:8080

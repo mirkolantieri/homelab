@@ -1,0 +1,8 @@
+- name: Run whoami container
+  containers.podman.podman_container:
+    name: whoami
+    image: docker.io/traefik/whoami
+    state: started
+    restart_policy: always
+    ports:
+      - "127.0.0.1:8080:80"

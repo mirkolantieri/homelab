@@ -1,0 +1,19 @@
+- name: Enable firewalld
+  service:
+    name: firewalld
+    enabled: true
+    state: started
+
+- name: Allow required services
+  firewalld:
+    service: "{{ item }}"
+    permanent: true
+    state: enabled
+  loop:
+    - ssh
+    - http
+    - https
+    - dns
+
+- name: Reload firewall
+  command: firewall-cmd --reload
