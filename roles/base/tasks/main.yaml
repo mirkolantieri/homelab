@@ -12,6 +12,7 @@
       - firewalld
       - dnsmasq
       - podman
+      - podman-compose
       - nginx
       - dnf-automatic
     state: present

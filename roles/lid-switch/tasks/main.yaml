@@ -1,0 +1,11 @@
+- name: Replace HandleLidSwitch
+  ansible.builtin.replace:
+    path: /usr/lib/systemd/logind.conf
+    regexp: '/(?#)HandleLidSwitch\=suspend/gm'
+    replace: 'HandleLidSwitch=ignore'
+
+- name: Replace HandleLidSwitchExternalPower
+  ansible.builtin.replace:
+    path: /usr/lib/systemd/logind.conf
+    regexp: '/(?#)HandleLidSwitchExternalPower\=suspend/gm'
+    replace: 'HandleLidSwitchExternalPower=ignore'

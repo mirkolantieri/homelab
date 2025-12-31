@@ -8,8 +8,8 @@
   command: >
     openssl req -x509 -nodes -days 825
     -newkey rsa:2048
-    -keyout /etc/nginx/certs/<REPLACE_WITH_YOUR_CERTIFICATE_NAME>.key
-    -out /etc/nginx/certs/<REPLACE_WITH_YOUR_CERTIFICATE_NAME>.crt
+    -keyout /etc/nginx/certs/{{ca_name}}.key
+    -out /etc/nginx/certs/{{ca_name}}.crt
     -subj "/CN={{ domain_name }}"
   args:
-    creates: /etc/nginx/certs/<REPLACE_WITH_YOUR_CERTIFICATE_NAME>.crt
+    creates: /etc/nginx/certs/{{ca_name}}.crt
