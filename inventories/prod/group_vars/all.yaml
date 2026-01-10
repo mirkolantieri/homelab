@@ -1,16 +1,17 @@
-domain_name: <REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
-server_ip: <REPLACE_WITH_YOUR_SERVER_IP>
+domain_name: "{{ lookup('community.general.passwordstore', 'homlab/hostname')}}"
+server_ip: "{{ lookup('community.general.passwordstore', 'homelab/server_ip')}}"
+ca_name: "{{ lookup('community.general.passwordstore', 'homelab/ca_name')}}"
 
 ssh_authorized_keys:
-  - "{{ lookup('file', lookup('env','HOME') + '/.ssh/<REPLACE_WITH_YOUR_KEY_NAME>.pub') }}"
+  - "{{ lookup('file', lookup('env','HOME') + '/.ssh/homelab.pub') }}"
 
 dns_records:
-  - name: <REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+  - name: "{{ domain_name }}"
     ip: "{{ server_ip }}"
-  - name: whoami.<REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+  - name: whoami.{{domain_name}}
     ip: "{{ server_ip }}"
 
 nginx_sites:
   - name: whoami
-    server_name: whoami.<REPLACE_WITH_YOUR_DOMAIN_NAME>.lan
+    server_name: whoami.{{ domain_name }}
     upstream: 127.0.0.1:8080

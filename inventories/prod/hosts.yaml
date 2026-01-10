@@ -1,5 +1,5 @@
 all:
   hosts:
     homelab:
-      ansible_host: <REPLACE_WITH_YOUR_SERVER_IP>
-      ansible_user: <REPLACE_WITH_YOUR_SSH_USER>
+      ansible_host: "{{ lookup('community.general.passwordstore', 'homelab/server_ip')}}"
+      ansible_user: "{{ lookup('community.general.passwordstore', 'homelab/ssh_user')}}"
